@@ -1,3 +1,4 @@
+// prueba de CodeQL en pull request
 const express = require('express');
 
 const app = express();
