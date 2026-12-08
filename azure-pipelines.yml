@@ -43,6 +43,17 @@ stages:
             npm audit --audit-level=high
           displayName: 'SCA: npm audit'
 
+        # Escaneo de IaC: revisa main.bicep buscando configuraciones inseguras
+        - task: UsePythonVersion@0
+          inputs:
+            versionSpec: '3.x'
+          displayName: 'Instalar Python'
+
+        - script: |
+            pip install checkov
+            checkov -f main.bicep
+          displayName: 'Escaneo IaC con Checkov'
+
         # Verifica que el secreto de Key Vault llego, sin mostrarlo
         - script: |
             if [ -z "$DB_PASSWORD" ]; then
