@@ -1,7 +1,7 @@
 resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   name: 'stpracticacicd001'
   location: resourceGroup().location
-  sku: { name: 'Standard_LRS' }
+  sku: { name: 'Standard_GRS' }
   kind: 'StorageV2'
   properties: {
     allowBlobPublicAccess: false
